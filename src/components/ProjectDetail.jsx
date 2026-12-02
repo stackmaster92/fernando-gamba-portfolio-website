@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { projects as staticProjects } from "../data/projects";
+import { useLanguage } from "../i18n/LanguageContext";
+import { projectEs } from "../i18n/translations";
+import LanguageSwitch from "./LanguageSwitch";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   ArrowLeft, ExternalLink, Code2, Star,
@@ -322,15 +325,27 @@ const ProjectStats = ({ project }) => {
 
 const ProjectDetails = () => {
   const { id } = useParams();
+  const { t, lang } = useLanguage();
   const navigate = useNavigate();
   const [project, setProject] = useState(null);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
 
+  const goToProjects = () => {
+    sessionStorage.setItem("skipWelcome", "1");
+    navigate({ pathname: "/", hash: "#Portofolio" });
+  };
+
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, [id]);
+
+  useEffect(() => {
     const storedProjects = JSON.parse(localStorage.getItem("projects")) || [];
-    const selectedProject = staticProjects.find((p) => String(p.id) === id)
+    const baseProject = staticProjects.find((p) => String(p.id) === id)
       || storedProjects.find((p) => String(p.id) === id);
+    const selectedProject = baseProject && lang === "es" && projectEs[baseProject.id]
+      ? { ...baseProject, ...projectEs[baseProject.id] }
+      : baseProject;
     
     if (selectedProject) {
       // Extract technologies and features from description if not already present
@@ -350,14 +365,14 @@ const ProjectDetails = () => {
       };
       setProject(enhancedProject);
     }
-  }, [id]);
+  }, [id, lang]);
 
   if (!project) {
     return (
       <div className="min-h-screen bg-[#030014] flex items-center justify-center">
         <div className="text-center space-y-6 animate-fadeIn">
           <div className="w-16 h-16 md:w-24 md:h-24 mx-auto border-4 border-blue-500/30 border-t-blue-500 rounded-full animate-spin" />
-          <h2 className="text-xl md:text-3xl font-bold text-white">Loading Project...</h2>
+          <h2 className="text-xl md:text-3xl font-bold text-white">{t("loading")}</h2>
         </div>
       </div>
     );
@@ -366,7 +381,7 @@ const ProjectDetails = () => {
   return (
     <div className="min-h-screen bg-[#030014] px-[2%] sm:px-0 relative overflow-hidden">
       {/* Background animations remain unchanged */}
-      <div className="fixed inset-0">
+      <div className="fixed inset-0 pointer-events-none">
         <div className="absolute -inset-[10px] opacity-20">
           <div className="absolute top-0 -left-4 w-72 md:w-96 h-72 md:h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob" />
           <div className="absolute top-0 -right-4 w-72 md:w-96 h-72 md:h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000" />
@@ -375,18 +390,22 @@ const ProjectDetails = () => {
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.02]" />
       </div>
 
-      <div className="relative">
+      <div className="relative z-10">
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-16">
           <div className="flex items-center space-x-2 md:space-x-4 mb-8 md:mb-12 animate-fadeIn">
             <button
-              onClick={() => navigate(-1)}
+              type="button"
+              onClick={goToProjects}
               className="group inline-flex items-center space-x-1.5 md:space-x-2 px-3 md:px-5 py-2 md:py-2.5 bg-white/5 backdrop-blur-xl rounded-xl text-white/90 hover:bg-white/10 transition-all duration-300 border border-white/10 hover:border-white/20 text-sm md:text-base"
             >
               <ArrowLeft className="w-4 h-4 md:w-5 md:h-5 group-hover:-translate-x-1 transition-transform" />
-              <span>Back</span>
+              <span>{t("back")}</span>
             </button>
+            <LanguageSwitch />
             <div className="flex items-center space-x-1 md:space-x-2 text-sm md:text-base text-white/50">
-              <span>Projects</span>
+              <button type="button" onClick={goToProjects} className="hover:text-white transition-colors">
+                {t("projects")}
+              </button>
               <ChevronRight className="w-3 h-3 md:w-4 md:h-4" />
               <span className="text-white/90 truncate">{project.Title}</span>
             </div>
@@ -420,14 +439,14 @@ const ProjectDetails = () => {
                 >
                   <div className="absolute inset-0 translate-y-[100%] bg-gradient-to-r from-blue-600/10 to-purple-600/10 transition-transform duration-300 group-hover:translate-y-[0%]" />
                   <ExternalLink className="relative w-4 h-4 md:w-5 md:h-5 group-hover:rotate-12 transition-transform" />
-                  <span className="relative font-medium">Live Demo</span>
+                  <span className="relative font-medium">{t("liveDemo")}</span>
                 </a>
               </div>
 
               <div className="space-y-4 md:space-y-6">
-                <h3 className="text-lg md:text-xl font-semibold text-white/90 mt-[3rem] md:mt-0 flex items-center gap-2 md:gap-3">
+                <h3 className="text-lg md:text-xl font-semibold text-white/90 flex items-center gap-2 md:gap-3">
                   <Code2 className="w-4 h-4 md:w-5 md:h-5 text-blue-400" />
-                  Technologies Used
+                  {t("technologies")}
                 </h3>
                 {project.TechStack.length > 0 ? (
                   <div className="flex flex-wrap gap-2 md:gap-3">
@@ -436,7 +455,7 @@ const ProjectDetails = () => {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-sm md:text-base text-gray-400 opacity-50">No technologies added.</p>
+                  <p className="text-sm md:text-base text-gray-400 opacity-50">{t("noTechnologies")}</p>
                 )}
               </div>
             </div>
@@ -458,7 +477,7 @@ const ProjectDetails = () => {
               <div className="bg-white/[0.02] backdrop-blur-xl rounded-2xl p-8 border border-white/10 space-y-6 hover:border-white/20 transition-colors duration-300 group">
                 <h3 className="text-xl font-semibold text-white/90 flex items-center gap-3">
                   <Star className="w-5 h-5 text-yellow-400 group-hover:rotate-[20deg] transition-transform duration-300" />
-                  Key Features
+                  {t("features")}
                 </h3>
                 {project.Features.length > 0 ? (
                   <ul className="list-none space-y-1">
@@ -467,7 +486,7 @@ const ProjectDetails = () => {
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-gray-400 opacity-50">No features added.</p>
+                  <p className="text-gray-400 opacity-50">{t("noFeatures")}</p>
                 )}
               </div>
             </div>

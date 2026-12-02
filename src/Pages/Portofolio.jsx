@@ -1,6 +1,8 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { projects as staticProjects } from "../data/projects";
-import { certificates as staticCertificates } from "../data/certificates"; 
+import { certificates as staticCertificates } from "../data/certificates";
+import { useLanguage } from "../i18n/LanguageContext";
+import { projectEs } from "../i18n/translations"; 
 
 import PropTypes from "prop-types";
 import SwipeableViews from "react-swipeable-views";
@@ -18,7 +20,9 @@ import Certificate from "../components/Certificate";
 import { Code, Award, Boxes } from "lucide-react";
 
 
-const ToggleButton = ({ onClick, isShowingMore }) => (
+const ToggleButton = ({ onClick, isShowingMore }) => {
+  const { t } = useLanguage();
+  return (
   <button
     onClick={onClick}
     className="
@@ -46,7 +50,7 @@ const ToggleButton = ({ onClick, isShowingMore }) => (
     "
   >
     <span className="relative z-10 flex items-center gap-2">
-      {isShowingMore ? "See Less" : "See More"}
+      {isShowingMore ? t("seeLess") : t("seeMore")}
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="16"
@@ -68,7 +72,8 @@ const ToggleButton = ({ onClick, isShowingMore }) => (
     </span>
     <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-purple-500/50 transition-all duration-300 group-hover:w-full"></span>
   </button>
-);
+  );
+};
 
 
 function TabPanel({ children, value, index, ...other }) {
@@ -121,6 +126,7 @@ const techStacks = [
 ];
 
 export default function FullWidthTabs() {
+  const { t, lang } = useLanguage();
   const theme = useTheme();
   const [value, setValue] = useState(0);
   const [projects, setProjects] = useState([]);
@@ -162,7 +168,10 @@ export default function FullWidthTabs() {
     }
   }, []);
 
-  const displayedProjects = showAllProjects ? projects : projects.slice(0, initialItems);
+  const localizedProjects = projects.map((project) =>
+    lang === "es" && projectEs[project.id] ? { ...project, ...projectEs[project.id] } : project
+  );
+  const displayedProjects = showAllProjects ? localizedProjects : localizedProjects.slice(0, initialItems);
   const displayedCertificates = showAllCertificates ? certificates : certificates.slice(0, initialItems);
 
   // Sisa dari komponen (return statement) tidak ada perubahan
@@ -172,12 +181,11 @@ export default function FullWidthTabs() {
       <div className="text-left pb-10" data-aos="fade-up" data-aos-duration="1000">
         <h2 className="text-xl md:text-2xl font-bold flex items-center gap-2 w-full">
           <span className="text-[#a78bfa]">02.</span>
-          <span className="text-[#a855f7]">Portfolio</span>
+          <span className="text-[#a855f7]">{t("portfolio")}</span>
           <span className="h-[1px] flex-1 bg-gradient-to-r from-[#a855f7]/60 to-transparent ml-2"></span>
         </h2>
         <p className="text-slate-400 max-w-2xl text-sm md:text-base mt-2">
-          Explore my journey through projects, certifications, and technical expertise. 
-          Each section represents a milestone in my continuous learning path.
+          {t("portfolioLead")}
         </p>
       </div>
 
@@ -252,17 +260,17 @@ export default function FullWidthTabs() {
           >
             <Tab
               icon={<Code className="mb-2 w-5 h-5 transition-all duration-300" />}
-              label="Projects"
+              label={t("projectsTab")}
               {...a11yProps(0)}
             />
             <Tab
               icon={<Award className="mb-2 w-5 h-5 transition-all duration-300" />}
-              label="Certificates"
+              label={t("certificatesTab")}
               {...a11yProps(1)}
             />
             <Tab
               icon={<Boxes className="mb-2 w-5 h-5 transition-all duration-300" />}
-              label="Tech Stack"
+              label={t("techTab")}
               {...a11yProps(2)}
             />
           </Tabs>

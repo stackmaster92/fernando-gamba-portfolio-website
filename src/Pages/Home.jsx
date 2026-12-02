@@ -1,23 +1,27 @@
-import React, { useState, useEffect, useCallback, memo } from "react"
+import React, { useState, useEffect, useCallback, useMemo, memo } from "react"
 import { Mail, ExternalLink, Sparkles, Github, Linkedin } from "lucide-react"
 import { DotLottieReact } from '@lottiefiles/dotlottie-react'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
+import { useLanguage } from "../i18n/LanguageContext"
 
 // Memoized Components
-const StatusBadge = memo(() => (
+const StatusBadge = memo(() => {
+  const { t } = useLanguage();
+  return (
   <div className="inline-block animate-float lg:mx-0" data-aos="zoom-in" data-aos-delay="400">
     <div className="relative group">
       <div className="absolute -inset-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] rounded-full blur opacity-30 group-hover:opacity-50 transition duration-1000"></div>
       <div className="relative px-3 sm:px-4 py-2 rounded-full bg-black/40 backdrop-blur-xl border border-white/10">
         <span className="bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-transparent bg-clip-text sm:text-sm text-[0.7rem] font-medium flex items-center">
           <Sparkles className="sm:w-4 sm:h-4 w-3 h-3 mr-2 text-blue-400" />
-          Ready to Innovate
+          {t("ready")}
         </span>
       </div>
     </div>
   </div>
-));
+  );
+});
 
 const MainTitle = memo(() => (
   <div className="space-y-2" data-aos="fade-up" data-aos-delay="600">
@@ -77,7 +81,6 @@ const SocialLink = memo(({ icon: Icon, link }) => (
 const TYPING_SPEED = 100;
 const ERASING_SPEED = 50;
 const PAUSE_DURATION = 2000;
-const WORDS = ["AI Engineer", "Software Architect", "Technical Lead", "Backend Engineer"];
 const TECH_STACK = ["Python", "FastAPI", "LLMs", "RAG", "AWS", "React"];
 const SOCIAL_LINKS = [
   { icon: Github, link: "https://github.com/fgamba" },
@@ -86,6 +89,8 @@ const SOCIAL_LINKS = [
 ];
 
 const Home = () => {
+  const { t, lang } = useLanguage();
+  const words = useMemo(() => [t("word1"), t("word2"), t("word3"), t("word4")], [t]);
   const [text, setText] = useState("")
   const [isTyping, setIsTyping] = useState(true)
   const [wordIndex, setWordIndex] = useState(0)
@@ -116,8 +121,8 @@ const Home = () => {
   // Optimize typing effect
   const handleTyping = useCallback(() => {
     if (isTyping) {
-      if (charIndex < WORDS[wordIndex].length) {
-        setText(prev => prev + WORDS[wordIndex][charIndex]);
+      if (charIndex < (words[wordIndex] || "").length) {
+        setText(prev => prev + words[wordIndex][charIndex]);
         setCharIndex(prev => prev + 1);
       } else {
         setTimeout(() => setIsTyping(false), PAUSE_DURATION);
@@ -127,11 +132,18 @@ const Home = () => {
         setText(prev => prev.slice(0, -1));
         setCharIndex(prev => prev - 1);
       } else {
-        setWordIndex(prev => (prev + 1) % WORDS.length);
+        setWordIndex(prev => (prev + 1) % words.length);
         setIsTyping(true);
       }
     }
-  }, [charIndex, isTyping, wordIndex]);
+  }, [charIndex, isTyping, wordIndex, words]);
+
+  useEffect(() => {
+    setText("");
+    setCharIndex(0);
+    setWordIndex(0);
+    setIsTyping(true);
+  }, [lang]);
 
   useEffect(() => {
     const timeout = setTimeout(
@@ -225,10 +237,10 @@ const Home = () => {
                   </h1>
                   <div className="mt-4 space-y-2">
                     <p className="text-lg md:text-xl text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7] font-semibold">
-                      Senior AI & Software Engineer
+                      {t("role")}
                     </p>
                     <p className="text-sm md:text-base text-gray-500">
-                      Software Architect • Technology Leader • Santa Fe, Argentina
+                      {t("roleLine")}
                     </p>
                   </div>
                 </div>
@@ -244,8 +256,8 @@ const Home = () => {
 
                 {/* CTA Buttons */}
                 <div className="flex flex-row gap-3 w-full justify-start" data-aos="fade-up" data-aos-delay="1400">
-                  <CTAButton href="#Portofolio" text="Projects" icon={ExternalLink} />
-                  <CTAButton href="#Contact" text="Contact" icon={Mail} />
+                  <CTAButton href="#Portofolio" text={t("projects")} icon={ExternalLink} />
+                  <CTAButton href="#Contact" text={t("contact")} icon={Mail} />
                 </div>
 
                 {/* Social Links */}

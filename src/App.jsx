@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import "./index.css";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
@@ -11,8 +11,28 @@ import ProjectDetails from "./components/ProjectDetail";
 import WelcomeScreen from "./Pages/WelcomeScreen";
 import { AnimatePresence } from 'framer-motion';
 import NotFoundPage from "./Pages/404";
+import { useLanguage } from "./i18n/LanguageContext";
 
 const LandingPage = ({ showWelcome, setShowWelcome }) => {
+  const { t } = useLanguage();
+  useEffect(() => {
+    if (sessionStorage.getItem("skipWelcome") || window.location.hash === "#Portofolio") {
+      sessionStorage.removeItem("skipWelcome");
+      setShowWelcome(false);
+    }
+  }, [setShowWelcome]);
+
+  useEffect(() => {
+    if (showWelcome || window.location.hash !== "#Portofolio") return;
+    const timer = window.setTimeout(() => {
+      const section = document.querySelector("#Portofolio");
+      if (!section) return;
+      const top = section.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top, behavior: "smooth" });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [showWelcome]);
+
   return (
     <>
       <AnimatePresence mode="wait">
@@ -37,7 +57,7 @@ const LandingPage = ({ showWelcome, setShowWelcome }) => {
                 <a href="#Home" className="hover:underline">
                   Fernando Gamba
                 </a>
-                . All Rights Reserved.
+                . {t("rights")}
               </span>
             </center>
           </footer>
@@ -47,7 +67,9 @@ const LandingPage = ({ showWelcome, setShowWelcome }) => {
   );
 };
 
-const ProjectPageLayout = () => (
+const ProjectPageLayout = () => {
+  const { t } = useLanguage();
+  return (
   <>
     <ProjectDetails />
         <footer>
@@ -58,12 +80,13 @@ const ProjectPageLayout = () => (
           <a href="#Home" className="hover:underline">
             Fernando Gamba
           </a>
-          . All Rights Reserved.
+          . {t("rights")}
         </span>
       </center>
     </footer>
   </>
-);
+  );
+};
 
 function App() {
   const [showWelcome, setShowWelcome] = useState(true);

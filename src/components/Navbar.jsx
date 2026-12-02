@@ -1,16 +1,19 @@
 import React, { useState, useEffect } from "react";
 import { Menu, X, Star } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageContext";
+import LanguageSwitch from "./LanguageSwitch";
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [activeSection, setActiveSection] = useState("Home");
+    const { t } = useLanguage();
     
     const navItems = [
-        { href: "#Home", label: "Home" },
-        { href: "#About", label: "About" },
-        { href: "#Portofolio", label: "Portofolio" },
-        { href: "#Contact", label: "Contact" },
+        { href: "#Home", label: t("home") },
+        { href: "#About", label: t("about") },
+        { href: "#Portofolio", label: t("portfolio") },
+        { href: "#Contact", label: t("contact") },
     ];
     
     const scrollToAppointment = (e) => {
@@ -141,13 +144,14 @@ const Navbar = () => {
                                     />
                                 </a>
                             ))}
+                            <LanguageSwitch />
                             {/* Book Appointment Button */}
                             <a
                                 href="#Appointment"
                                 onClick={scrollToAppointment}
                                 className="relative px-4 py-2 text-sm font-semibold bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white rounded-lg shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-105 active:scale-95 transition-all duration-300"
                             >
-                                <span className="relative z-10">Book Appointment</span>
+                                <span className="relative z-10">{t("bookAppointment")}</span>
                                 <span className="absolute inset-0 bg-gradient-to-r from-[#a855f7] to-[#6366f1] rounded-lg opacity-0 hover:opacity-100 transition-opacity duration-300"></span>
                             </a>
                         </div>
@@ -180,6 +184,9 @@ const Navbar = () => {
                 }`}
             >
                 <div className="px-4 py-6 space-y-4">
+                    <div className="px-4">
+                        <LanguageSwitch />
+                    </div>
                     {navItems.map((item, index) => (
                         <a
                             key={item.label}
@@ -210,7 +217,7 @@ const Navbar = () => {
                             opacity: isOpen ? 1 : 0,
                         }}
                     >
-                        Book Appointment
+                        {t("bookAppointment")}
                     </a>
                 </div>
             </div>

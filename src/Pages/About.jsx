@@ -18,6 +18,8 @@ import unitedVirtualities from "../images/companies/United Virtualities.png"
 import headsUp from "../images/companies/HeadsUp Marketing.png"
 import upwork from "../images/companies/Upwork.png"
 import { certificates as certificateList } from "../data/certificates"
+import { useLanguage } from "../i18n/LanguageContext"
+import { highlights, competencies, experienceEs } from "../i18n/translations"
 
 const companyImages = {
   "AAK Science": aakScience,
@@ -38,12 +40,14 @@ const companyImages = {
 }
 
 // Memoized Components
-const Header = memo(() => (
+const Header = memo(() => {
+  const { t } = useLanguage();
+  return (
   <div className="text-left lg:mb-8 mb-2">
     <div className="relative group" data-aos="zoom-in-up" data-aos-duration="600">
       <h2 className="text-xl md:text-2xl font-bold flex items-center gap-2 w-full">
         <span className="text-[#a78bfa]">01.</span>
-        <span className="text-[#a855f7]">About Me</span>
+        <span className="text-[#a855f7]">{t("aboutMe")}</span>
         <span className="h-[1px] flex-1 bg-gradient-to-r from-[#a855f7]/60 to-transparent ml-2"></span>
       </h2>
     </div>
@@ -53,11 +57,12 @@ const Header = memo(() => (
       data-aos-duration="800"
     >
       <Sparkles className="w-5 h-5 text-purple-400" />
-      Senior AI & Software Engineer · Software Architect · Technology Leader
+      {t("aboutTagline")}
       <Sparkles className="w-5 h-5 text-purple-400" />
     </p>
   </div>
-));
+  );
+});
 
 const ProfileImage = memo(() => (
   <div className="flex justify-end items-center sm:p-12 sm:py-0 sm:pb-0 p-0 py-2 pb-2">
@@ -152,6 +157,7 @@ const StatCard = memo(({ icon: Icon, color, value, label, description, animation
 
 // Experience Accordion Component with Professional Design
 const ExperienceItem = memo(({ title, company, period, achievements, index, isOpen, onToggle }) => {
+  const { t } = useLanguage();
   // Determine icon based on title
   const getIcon = () => {
     if (title.toLowerCase().includes('lead') || title.toLowerCase().includes('manager')) {
@@ -231,7 +237,7 @@ const ExperienceItem = memo(({ title, company, period, achievements, index, isOp
           <div className="mt-4 flex flex-col h-full">
             <div className="flex items-center gap-2 mb-5 flex-shrink-0">
               <TrendingUp className="w-4 h-4 text-purple-400" />
-              <h5 className="text-sm font-semibold text-gray-300 uppercase tracking-wide">Key Achievements</h5>
+              <h5 className="text-sm font-semibold text-gray-300 uppercase tracking-wide">{t("keyAchievements")}</h5>
             </div>
             <ul className="space-y-3 flex-1">
               {achievements.map((achievement, idx) => (
@@ -345,6 +351,7 @@ const ImageCarousel = memo(({ images, currentIndex, onNext, onPrevious, onDotCli
 
 // Experience Detail Card - Simplified card style (not modal)
 const ExperienceDetailCard = memo(({ experience, position }) => {
+  const { t } = useLanguage();
   if (!experience) return null;
 
   return (
@@ -394,7 +401,7 @@ const ExperienceDetailCard = memo(({ experience, position }) => {
       <div className="mb-4">
         <div className="flex items-center gap-2 mb-3">
           <TrendingUp className="w-4 h-4 text-[#a855f7]" />
-              <h4 className="text-xs font-semibold text-gray-200 uppercase tracking-wide">Key Achievements</h4>
+              <h4 className="text-xs font-semibold text-gray-200 uppercase tracking-wide">{t("keyAchievements")}</h4>
             </div>
         <ul className="space-y-2.5 max-h-[300px] overflow-y-auto custom-scrollbar">
               {experience.achievements.map((achievement, idx) => (
@@ -415,7 +422,7 @@ const ExperienceDetailCard = memo(({ experience, position }) => {
         <div className="pt-4 border-t border-white/10">
               <div className="flex items-center gap-2 mb-3">
             <Code className="w-4 h-4 text-[#a855f7]" />
-                <h4 className="text-xs font-semibold text-gray-200 uppercase tracking-wide">Tech Stack</h4>
+                <h4 className="text-xs font-semibold text-gray-200 uppercase tracking-wide">{t("techStack")}</h4>
               </div>
               <div className="flex flex-wrap gap-2">
                 {experience.techStack.map((tech, idx) => (
@@ -553,6 +560,7 @@ const TimelineItem = memo(({ experience, index, onMouseEnter, onMouseLeave, isLa
 });
 
 const AboutPage = () => {
+  const { lang, t } = useLanguage();
   // Memoized calculations
   const { totalProjects, totalCertificates, YearExperience } = useMemo(() => {
     const storedProjects = JSON.parse(localStorage.getItem("projects") || "[]");
@@ -789,6 +797,23 @@ const AboutPage = () => {
     ...(companyImages[role.company] ? { images: [companyImages[role.company]] } : {}),
   })), []);
 
+  const visibleExperiences = useMemo(() => {
+    if (lang !== "es") return experiences;
+    const months = {
+      January: "enero", February: "febrero", March: "marzo", April: "abril",
+      May: "mayo", June: "junio", July: "julio", August: "agosto",
+      September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre",
+      Present: "actualidad",
+    };
+    return experiences.map((exp) => {
+      const translated = experienceEs[exp.company];
+      const period = exp.period.replace(/\b[A-Za-z]+\b/g, (word) => months[word] || word);
+      return translated
+        ? { ...exp, ...translated, period, company: translated.company || exp.company }
+        : { ...exp, period };
+    });
+  }, [experiences, lang]);
+
   // Modal state for experience details
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedExperienceIndex, setSelectedExperienceIndex] = useState(0);
@@ -862,27 +887,27 @@ const AboutPage = () => {
       icon: Code,
       color: "from-[#6366f1] to-[#a855f7]",
       value: totalProjects,
-      label: "Total Projects",
-      description: "Software projects delivered across clients",
+      label: t("totalProjects"),
+      description: t("totalProjectsHint"),
       animation: "fade-right",
     },
     {
       icon: Award,
       color: "from-[#a855f7] to-[#6366f1]",
       value: totalCertificates,
-      label: "Certificates",
-      description: "HackerRank role certifications",
+      label: t("certificates"),
+      description: t("certificatesHint"),
       animation: "fade-up",
     },
     {
       icon: Globe,
       color: "from-[#6366f1] to-[#a855f7]",
       value: YearExperience,
-      label: "Years of Experience",
-      description: "Years of professional experience",
+      label: t("years"),
+      description: t("yearsHint"),
       animation: "fade-left",
     },
-  ], [totalProjects, totalCertificates, YearExperience]);
+  ], [totalProjects, totalCertificates, YearExperience, t]);
 
   return (
     <div
@@ -908,7 +933,7 @@ const AboutPage = () => {
                 data-aos="fade-right"
                 data-aos-duration="1500"
               >
-                Informatics Engineer and Senior Software Engineer with 19+ years of experience across backend engineering, applied artificial intelligence, data engineering, software architecture, cloud infrastructure, and technical leadership.
+                {t("bio1")}
               </p>
               
               <p 
@@ -916,22 +941,12 @@ const AboutPage = () => {
                 data-aos="fade-right"
                 data-aos-duration="1600"
               >
-                Specialized in designing and implementing <span className="text-purple-400">LLM-powered applications</span>, Retrieval-Augmented Generation (RAG) pipelines, agentic AI workflows, multi-provider AI gateways, scalable backend services, and automated data processing systems. I combine hands-on engineering with architectural ownership, technology strategy, and technical project leadership for international enterprises, startups, and cross-functional teams.
+                {t("bio2")}
               </p>
             </div>
 
             <div className="flex flex-wrap gap-2 justify-center lg:justify-start" data-aos="fade-up" data-aos-duration="1400">
-              {[
-                "AI Engineering",
-                "LLM Applications",
-                "Backend & APIs",
-                "Data Engineering",
-                "Cloud & DevOps",
-                "Engineering Leadership",
-                "Software Architecture",
-                "Cost Optimization",
-                "Quality & Security",
-              ].map((item) => (
+              {(competencies[lang] || competencies.en).map((item) => (
                 <span key={item} className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">
                   {item}
                 </span>
@@ -956,7 +971,7 @@ const AboutPage = () => {
         </div>
         
         <blockquote className="text-gray-300 text-center lg:text-left italic font-medium text-sm relative z-10 pl-6">
-          "Available for international remote opportunities with flexible time zone coverage."
+          “{t("quote")}”
         </blockquote>
       </div>
 
@@ -967,7 +982,7 @@ const AboutPage = () => {
                 data-aos-duration="800"
                 className="w-full lg:w-auto sm:px-6 py-2 sm:py-3 rounded-lg bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center lg:justify-start gap-2 shadow-lg hover:shadow-xl "
               >
-                <FileText className="w-4 h-4 sm:w-5 sm:h-5" /> Download CV
+                <FileText className="w-4 h-4 sm:w-5 sm:h-5" /> {t("downloadCv")}
               </button>
               </a>
               <a href="#Portofolio" className="w-full lg:w-auto">
@@ -976,7 +991,7 @@ const AboutPage = () => {
                 data-aos-duration="1000"
                 className="w-full lg:w-auto sm:px-6 py-2 sm:py-3 rounded-lg border border-[#a855f7]/50 text-[#a855f7] font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center lg:justify-start gap-2 hover:bg-[#a855f7]/10 "
               >
-                <Code className="w-4 h-4 sm:w-5 sm:h-5" /> View Projects
+                <Code className="w-4 h-4 sm:w-5 sm:h-5" /> {t("viewProjects")}
               </button>
               </a>
             </div>
@@ -1006,21 +1021,15 @@ const AboutPage = () => {
             <h3 
               className="text-[32px] sm:text-[44px] font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7] tracking-tight"
             >
-              Professional Experience
+              {t("experience")}
             </h3>
             <p className="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto">
-              Backend, applied AI, data engineering, architecture, and technical leadership since 2007
+              {t("experienceHint")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-6xl mx-auto">
-            {[
-              "Architected a multi-provider AI gateway with Python, FastAPI, and LiteLLM for routing, key management, metering, cost tracking, and rate limiting.",
-              "Improved scientific metadata workflows for the Netherlands Cancer Institute, including treatment classification and sample-level annotations.",
-              "Built LLM applications, RAG pipelines, and agentic workflows, and evaluated multimodal models and GPU infrastructure.",
-              "Improved real estate deal discovery accuracy by 25% and accelerated reporting by 40%.",
-              "Completed 100+ freelance projects and more than 3,000 billable hours with international clients.",
-            ].map((item) => (
+            {(highlights[lang] || highlights.en).map((item) => (
               <div key={item} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
                 <CheckCircle2 className="w-4 h-4 text-[#a855f7] mt-0.5 flex-shrink-0" />
                 <p className="text-sm text-gray-300 leading-relaxed">{item}</p>
@@ -1033,7 +1042,7 @@ const AboutPage = () => {
             <div className="relative">
               {/* Timeline Items */}
               <div className="relative space-y-0 pt-4">
-                {experiences.map((exp, index) => {
+                {visibleExperiences.map((exp, index) => {
                   const isEven = index % 2 === 0;
                   return (
                     <div key={index} ref={cardRefs.current[index]}>
@@ -1117,7 +1126,7 @@ const AboutPage = () => {
               }}
             >
               <ExperienceDetailCard 
-                experience={experiences[selectedExperienceIndex]} 
+                experience={visibleExperiences[selectedExperienceIndex]} 
                 position={modalPosition}
               />
               </div>
@@ -1136,7 +1145,7 @@ const AboutPage = () => {
               <h3 
                 className="text-[32px] sm:text-[44px] font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7] tracking-tight"
             >
-              Education & Languages
+              {t("educationLanguages")}
             </h3>
             </div>
             
@@ -1149,19 +1158,19 @@ const AboutPage = () => {
               >
                 <h4 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
                   <UserCheck className="w-6 h-6 text-indigo-400" />
-                  Education
+                  {t("education")}
                 </h4>
                 <div className="space-y-4">
                   <div>
-                    <p className="text-white font-medium">Degree in Informatics Engineering</p>
+                    <p className="text-white font-medium">{t("degree")}</p>
                     <p className="text-gray-400 text-sm">Universidad Nacional del Litoral</p>
                     <p className="text-gray-500 text-sm">Santa Fe, Argentina · 2006 – 2011</p>
                   </div>
                   {certificateList.map((certificate) => (
                     <div key={certificate.id}>
-                      <p className="text-white font-medium">{certificate.title}</p>
+                      <p className="text-white font-medium">{t("certTitle")}</p>
                       <p className="text-gray-400 text-sm">{certificate.issuer}</p>
-                      <p className="text-gray-500 text-sm">Earned {certificate.date}</p>
+                      <p className="text-gray-500 text-sm">{t("earned")} {certificate.date}</p>
                     </div>
                   ))}
                 </div>
@@ -1175,16 +1184,16 @@ const AboutPage = () => {
               >
                 <h4 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
                   <Globe className="w-6 h-6 text-purple-400" />
-                  Languages
+                  {t("languages")}
                 </h4>
                 <div className="space-y-3 text-sm">
                   <div>
-                    <p className="text-white font-medium">Spanish</p>
-                    <p className="text-gray-400">Native</p>
+                    <p className="text-white font-medium">{t("spanishName")}</p>
+                    <p className="text-gray-400">{t("spanishLevel")}</p>
                   </div>
                   <div>
-                    <p className="text-white font-medium">English</p>
-                    <p className="text-gray-400">Advanced Professional Proficiency — C1 (Self-assessed)</p>
+                    <p className="text-white font-medium">{t("englishName")}</p>
+                    <p className="text-gray-400">{t("englishLevel")}</p>
                   </div>
                 </div>
               </div>

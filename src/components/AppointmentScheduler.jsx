@@ -10,6 +10,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import emailjs from "@emailjs/browser";
+import { useLanguage } from "../i18n/LanguageContext";
 
 // Generate 30-minute time slots: 9am to 5pm (workday hours)
 const generateTimeSlots = () => {
@@ -29,6 +30,8 @@ const timeSlots = generateTimeSlots();
 const MEETING_LOCATION = "Toronto, ON, Canada";
 
 const AppointmentScheduler = () => {
+  const { t, lang } = useLanguage();
+  const locale = lang === "es" ? "es-AR" : "en-US";
   const today = useMemo(() => {
     const date = new Date();
     // If today is a weekend, move to next Monday
@@ -158,11 +161,11 @@ const AppointmentScheduler = () => {
   };
 
   const monthLabel = useMemo(() => {
-    return new Date(currentYear, currentMonth, 1).toLocaleDateString("en-US", {
+    return new Date(currentYear, currentMonth, 1).toLocaleDateString(locale, {
       month: "long",
       year: "numeric",
     });
-  }, [currentMonth, currentYear]);
+  }, [currentMonth, currentYear, locale]);
 
   const daysInMonth = useMemo(() => {
     const days = [];
@@ -345,31 +348,29 @@ const AppointmentScheduler = () => {
         {/* Left: Summary */}
         <div className="lg:w-1/3 border-b lg:border-b-0 lg:border-r border-white/10 pr-0 lg:pr-8 pb-6 lg:pb-0">
           <h3 className="text-2xl md:text-3xl font-semibold text-white mb-2">
-            Book an Appointment
+            {t("appointmentTitle")}
           </h3>
           <p className="text-sm text-gray-400 mb-6 pt-[10px]">
-            Schedule a 30-minute session to discuss your AI, cloud, or backend
-            projects. We can walk through your architecture, roadmap, or code
-            together.
+            {t("appointmentBody")}
           </p>
 
           <div className="space-y-4 text-sm">
             <div>
               <span className="block text-xs uppercase tracking-wide text-gray-500">
-                Session
+                {t("session")}
               </span>
               <p className="mt-1 text-gray-200 font-medium">
-                30 mins · Strategy & Architecture Review
+                {t("sessionValue")}
               </p>
             </div>
             <div>
               <span className="block text-xs uppercase tracking-wide text-gray-500">
-                Selected Time
+                {t("selectedTime")}
               </span>
               <p className="mt-1 text-gray-200 font-medium flex items-center gap-2">
                 <Clock className="w-4 h-4 text-indigo-400" />
-                {selectedTime} on{" "}
-                {selectedDate.toLocaleDateString("en-US", {
+                {selectedTime} {t("onDate")}{" "}
+                {selectedDate.toLocaleDateString(locale, {
                   weekday: "short",
                   month: "short",
                   day: "numeric",
@@ -423,16 +424,18 @@ const AppointmentScheduler = () => {
                   <div className="mb-4">
                     <div className="flex flex-col">
                       <span className="text-xs uppercase tracking-wide text-gray-500">
-                        Select Date &amp; Time
+                        {t("selectDate")}
                       </span>
                       <span className="text-sm text-gray-400 mt-0.5">
-                        Choose a day and a slot that works for you
+                        {t("chooseSlot")}
                       </span>
                     </div>
                   </div>
                   <div className="mb-4">
                     <div className="grid grid-cols-7 text-center text-[11px] uppercase tracking-wide text-gray-500 gap-1">
-                      {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
+                      {Array.from({ length: 7 }, (_, i) =>
+                        new Date(2026, 0, 4 + i).toLocaleDateString(locale, { weekday: "short" })
+                      ).map((d) => (
                         <span key={d}>{d}</span>
                       ))}
                     </div>
@@ -475,7 +478,7 @@ const AppointmentScheduler = () => {
                 <div className="flex flex-col w-full">
                   <div className="mb-4 -mt-[5px]">
                     <span className="text-xs uppercase tracking-wide text-gray-500">
-                      Time (Toronto, Canada)
+                      {t("timeToronto")}
                     </span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[300px] overflow-y-auto custom-scrollbar pr-2">
@@ -500,7 +503,7 @@ const AppointmentScheduler = () => {
                       >
                         <Clock className="w-4 h-4" />
                         {slot}
-                        {booked && <span className="text-[10px] ml-1">(Booked)</span>}
+                        {booked && <span className="text-[10px] ml-1">{t("booked")}</span>}
                       </button>
                     );
                   })}
@@ -511,7 +514,7 @@ const AppointmentScheduler = () => {
                   onClick={() => setStep("details")}
                   className="mt-4 inline-flex items-center justify-center px-4 py-3 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#a855f5] text-white text-sm font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-[1.01] active:scale-[0.99] transition-all"
                 >
-                  Continue
+                  {t("continue")}
                 </button>
               </div>
             </div>
@@ -521,10 +524,10 @@ const AppointmentScheduler = () => {
               <div className="flex items-center justify-between">
                 <div className="flex flex-col">
                   <span className="text-xs uppercase tracking-wide text-gray-500">
-                    Enter Details
+                    {t("enterDetails")}
                   </span>
                   <span className="text-sm text-gray-400">
-                    Please provide your information to complete the booking
+                    {t("enterDetailsHint")}
                   </span>
                 </div>
                 <button
@@ -532,7 +535,7 @@ const AppointmentScheduler = () => {
                   onClick={() => setStep("select")}
                   className="text-sm text-gray-400 hover:text-white transition-colors"
                 >
-                  ← Back
+                  ← {t("back")}
                 </button>
               </div>
 
@@ -545,7 +548,7 @@ const AppointmentScheduler = () => {
                     onChange={(e) =>
                       setDetails((prev) => ({ ...prev, fullName: e.target.value }))
                     }
-                    placeholder="Full Name"
+                    placeholder={t("fullName")}
                     className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
                   />
                 </div>
@@ -558,7 +561,7 @@ const AppointmentScheduler = () => {
                     onChange={(e) =>
                       setDetails((prev) => ({ ...prev, email: e.target.value }))
                     }
-                    placeholder="Email *"
+                    placeholder={t("emailRequired")}
                     className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
                   />
                 </div>
@@ -571,7 +574,7 @@ const AppointmentScheduler = () => {
                     onChange={(e) =>
                       setDetails((prev) => ({ ...prev, phone: e.target.value }))
                     }
-                    placeholder="Phone (optional)"
+                    placeholder={t("phoneOptional")}
                     className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
                   />
                 </div>
@@ -584,7 +587,7 @@ const AppointmentScheduler = () => {
                     onChange={(e) =>
                       setDetails((prev) => ({ ...prev, message: e.target.value }))
                     }
-                    placeholder="Message * — what is this meeting about?"
+                    placeholder={t("meetingAbout")}
                     className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 resize-none"
                   />
                 </div>
@@ -599,8 +602,7 @@ const AppointmentScheduler = () => {
                     }
                   />
                   <span>
-                    I consent to receive email notifications and reminders about this
-                    meeting.
+                    {t("consent")}
                   </span>
                 </label>
               </div>
@@ -610,12 +612,11 @@ const AppointmentScheduler = () => {
                 onClick={handleConfirmAppointment}
                 className="mt-2 inline-flex items-center justify-center px-4 py-3 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white text-sm font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-[1.01] active:scale-[0.99] transition-all"
               >
-                Schedule Meeting & Add to Google Calendar
+                {t("scheduleMeeting")}
               </button>
 
               <p className="text-[11px] text-gray-500 leading-snug mt-1">
-                This will open Google Calendar with the appointment pre-filled. After
-                you click "Save" there, the meeting will appear in your Google Calendar.
+                {t("calendarHint")}
               </p>
             </div>
           ) : (
@@ -625,29 +626,28 @@ const AppointmentScheduler = () => {
                   <Clock className="w-7 h-7 text-indigo-400" />
                 </div>
                 <h4 className="text-xl md:text-2xl font-semibold text-white">
-                  Your Meeting has been Scheduled
+                  {t("meetingScheduled")}
                 </h4>
                 <p className="text-sm text-gray-400 max-w-xl">
-                  Thank you for your appointment request. You’ll receive a calendar
-                  event once you add it to your preferred calendar below.
+                  {t("meetingThanks")}
                 </p>
               </div>
 
               <div className="w-full max-w-xl bg-white/5 border border-white/10 rounded-2xl px-6 py-5 text-left space-y-2 text-sm text-gray-200">
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-indigo-400" />
-                  <span>30 mins · Strategy &amp; Architecture Review</span>
+                  <span>{t("sessionValue")}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-indigo-400" />
                   <span>
                     {selectedTime} –{" "}
-                    {selectedDate.toLocaleTimeString("en-US", {
+                    {selectedDate.toLocaleTimeString(locale, {
                       hour: "numeric",
                       minute: "2-digit",
                     })}{" "}
                     ,{" "}
-                    {selectedDate.toLocaleDateString("en-US", {
+                    {selectedDate.toLocaleDateString(locale, {
                       weekday: "short",
                       month: "short",
                       day: "numeric",
@@ -685,7 +685,7 @@ const AppointmentScheduler = () => {
                 }}
                 className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white text-sm font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-[1.02] active:scale-[0.98] transition-all"
               >
-                Add to Google Calendar
+                {t("addCalendar")}
               </button>
             </div>
           )}

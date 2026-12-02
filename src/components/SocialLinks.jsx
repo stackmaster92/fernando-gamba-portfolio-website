@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const socialLinks = [
   {
@@ -58,6 +59,7 @@ const socialLinks = [
 ];
 
 const SocialLinks = () => {
+  const { t } = useLanguage();
   const linkedIn = socialLinks.find((link) => link.isPrimary);
   const otherLinks = socialLinks.filter((link) => !link.isPrimary);
   const [whatsapp, telegram, github] = otherLinks;
@@ -76,7 +78,7 @@ const SocialLinks = () => {
         data-aos="fade-down" 
       >
         <span className="inline-block w-8 h-1 bg-indigo-500 rounded-full"></span>
-        Connect With Me
+        {t("connect")}
       </h3>
 
       <div className="flex flex-col gap-4">
@@ -117,10 +119,10 @@ const SocialLinks = () => {
             {/* Text Container */}
             <div className="flex flex-col">
               <span className="text-lg font-bold pt-[0.2rem] text-gray-200 tracking-tight leading-none group-hover:text-white transition-colors duration-300">
-                {linkedIn.displayName}
+                {t("letsConnect")}
               </span>
               <span className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
-                {linkedIn.subText}
+                {t("onLinkedIn")}
               </span>
             </div>
           </div>

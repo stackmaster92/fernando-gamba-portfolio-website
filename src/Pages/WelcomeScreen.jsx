@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Code2, Globe, User } from 'lucide-react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+import { useLanguage } from '../i18n/LanguageContext';
+import LanguageSwitch from '../components/LanguageSwitch';
 
 const TypewriterEffect = ({ text }) => {
   const [displayText, setDisplayText] = useState('');
@@ -46,6 +48,7 @@ const IconButton = ({ Icon }) => (
 );
 
 const WelcomeScreen = ({ onLoadingComplete }) => {
+  const { t } = useLanguage();
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -103,6 +106,9 @@ const WelcomeScreen = ({ onLoadingComplete }) => {
           <BackgroundEffect />
           
           <div className="relative min-h-screen flex items-center justify-center px-4">
+            <div className="absolute top-6 right-6 z-20">
+              <LanguageSwitch />
+            </div>
             <div className="w-full max-w-4xl mx-auto">
               {/* Icons */}
               <motion.div 
@@ -124,21 +130,21 @@ const WelcomeScreen = ({ onLoadingComplete }) => {
                 <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold space-y-2 sm:space-y-4">
                   <div className="mb-2 sm:mb-4">
                     <span data-aos="fade-right" data-aos-delay="200" className="inline-block px-2 bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
-                      Welcome
+                      {t("welcome")}
                     </span>{' '}
                     <span data-aos="fade-right" data-aos-delay="400" className="inline-block px-2 bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
-                      To
+                      {t("to")}
                     </span>{' '}
                     <span data-aos="fade-right" data-aos-delay="600" className="inline-block px-2 bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
-                      My
+                      {t("my")}
                     </span>
                   </div>
                   <div>
                     <span data-aos="fade-up" data-aos-delay="800" className="inline-block px-2 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-                      Portfolio
+                      {t("portfolioSite")}
                     </span>{' '}
                     <span data-aos="fade-up" data-aos-delay="1000" className="inline-block px-2 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-                      Website
+                      {t("website")}
                     </span>
                   </div>
                 </h1>
