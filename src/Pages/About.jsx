@@ -922,7 +922,7 @@ const AboutPage = () => {
             <div data-aos="fade-right" data-aos-duration="1000">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-4">
                 <div className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></div>
-                <span className="text-xs font-semibold text-indigo-300 uppercase tracking-wider">Europa 7436, Santa Fe, Santa Fe, Argentina · +54 342 443-7342</span>
+                <span className="text-xs font-semibold text-indigo-300 uppercase tracking-wider">Europa 7436, Santa Fe, Santa Fe, Argentina</span>
               </div>
               
             </div>
