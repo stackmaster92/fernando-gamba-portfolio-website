@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { projects as staticProjects } from "../data/projects";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   ArrowLeft, ExternalLink, Code2, Star,
@@ -328,7 +329,8 @@ const ProjectDetails = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     const storedProjects = JSON.parse(localStorage.getItem("projects")) || [];
-    const selectedProject = storedProjects.find((p) => String(p.id) === id);
+    const selectedProject = staticProjects.find((p) => String(p.id) === id)
+      || storedProjects.find((p) => String(p.id) === id);
     
     if (selectedProject) {
       // Extract technologies and features from description if not already present
@@ -344,7 +346,7 @@ const ProjectDetails = () => {
         ...selectedProject,
         Features: extractedFeatures,
         TechStack: extractedTechStack,
-        Github: selectedProject.Github || 'https://github.com/Joshua80',
+        Github: selectedProject.Github || '',
       };
       setProject(enhancedProject);
     }

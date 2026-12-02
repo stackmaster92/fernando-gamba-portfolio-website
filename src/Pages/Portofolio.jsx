@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback } from "react";
-import { projects as staticProjects } from "../data/projects"; 
+import { projects as staticProjects } from "../data/projects";
+import { certificates as staticCertificates } from "../data/certificates"; 
 
 import PropTypes from "prop-types";
 import SwipeableViews from "react-swipeable-views";
@@ -103,35 +104,20 @@ function a11yProps(index) {
 
 // Tech Stack - AI/ML, Data Engineering, DevOps, and Full-Stack
 const techStacks = [
-  // AI/ML & Data Engineering
   { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", language: "Python" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg", language: "TensorFlow" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg", language: "PyTorch" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg", language: "Apache Airflow" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg", language: "Apache Kafka" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg", language: "PostgreSQL" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg", language: "MongoDB" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg", language: "Redis" },
-  // DevOps & Cloud
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", language: "Docker" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg", language: "Kubernetes" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg", language: "Terraform" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg", language: "AWS" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg", language: "Azure" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg", language: "GCP" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg", language: "Jenkins" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg", language: "GitLab CI" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", language: "GitHub Actions" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prometheus/prometheus-original.svg", language: "Prometheus" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grafana/grafana-original.svg", language: "Grafana" },
-  // Backend & APIs
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg", language: "Node.js" },
   { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg", language: "FastAPI" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg", language: "Django" },
-  // Frontend (keeping essential ones)
+  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg", language: "Node.js" },
   { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg", language: "React" },
   { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg", language: "JavaScript" },
   { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", language: "TypeScript" },
+  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg", language: "PHP" },
+  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg", language: "PostgreSQL" },
+  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", language: "MySQL" },
+  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", language: "Docker" },
+  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg", language: "AWS" },
+  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg", language: "GCP" },
+  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", language: "GitHub Actions" },
+  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg", language: "Firebase" },
 ];
 
 export default function FullWidthTabs() {
@@ -157,17 +143,11 @@ export default function FullWidthTabs() {
 
   useEffect(() => {
     // Try to load from localStorage first for faster load
-    const cachedProjects = localStorage.getItem('projects');
-    const cachedCertificates = localStorage.getItem('certificates');
+    setProjects(staticProjects);
+    localStorage.setItem("projects", JSON.stringify(staticProjects));
 
-    if (cachedProjects && cachedCertificates) {
-        setProjects(JSON.parse(cachedProjects));
-        setCertificates(JSON.parse(cachedCertificates));
-    } else {
-        // Use static projects if no cached data
-        setProjects(staticProjects);
-        localStorage.setItem("projects", JSON.stringify(staticProjects));
-    }
+    setCertificates(staticCertificates);
+    localStorage.setItem("certificates", JSON.stringify(staticCertificates));
   }, []);
 
   const handleChange = (event, newValue) => {

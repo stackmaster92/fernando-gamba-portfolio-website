@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import {
+  Mail,
   Linkedin,
-  MessageCircle,
-  ExternalLink,
   Github,
+  ExternalLink,
 } from "lucide-react";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -14,7 +14,7 @@ const socialLinks = [
     displayName: "Let's Connect",
     subText: "on LinkedIn",
     icon: Linkedin,
-    url: "https://www.linkedin.com/in/joshua-charles-63010229/",
+    url: "https://www.linkedin.com/in/fernando-gamba-566151b",
     color: "#0A66C2",
     gradient: "from-[#0A66C2] to-[#0077B5]",
     isPrimary: true,
@@ -22,7 +22,7 @@ const socialLinks = [
   {
     name: "WhatsApp",
     displayName: "WhatsApp",
-    subText: "Chat with me",
+    subText: "+54 342 443-7342",
     icon: ({ className, ...props }) => (
       <svg
         className={className}
@@ -33,34 +33,25 @@ const socialLinks = [
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.372a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .96 4.534.96 10.089c0 1.76.413 3.421 1.15 4.888L.06 23.876l9.135-2.389a10.05 10.05 0 002.855.414h.005c5.554 0 10.089-4.534 10.089-10.088 0-2.688-1.04-5.216-2.927-7.111"/>
       </svg>
     ),
-    url: "https://wa.me/yourphonenumber",
+    url: "https://wa.me/543424437342",
     color: "#25D366",
     gradient: "from-[#25D366] to-[#128C7E]",
   },
   {
-    name: "Telegram",
-    displayName: "Telegram",
-    subText: "Message me",
-    icon: ({ className, ...props }) => (
-      <svg
-        className={className}
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        {...props}
-      >
-        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.559z"/>
-      </svg>
-    ),
-    url: "https://t.me/yourusername",
-    color: "#0088cc",
-    gradient: "from-[#0088cc] to-[#229ED9]",
+    name: "Email",
+    displayName: "Email",
+    subText: "fernando.g2i.ai@gmail.com",
+    icon: Mail,
+    url: "mailto:fernando.g2i.ai@gmail.com",
+    color: "#a855f7",
+    gradient: "from-[#6366f1] to-[#a855f7]",
   },
   {
     name: "GitHub",
     displayName: "GitHub",
-    subText: "View my code",
+    subText: "fgamba",
     icon: Github,
-    url: "https://github.com/Joshua80",
+    url: "https://github.com/fgamba",
     color: "#ffffff",
     gradient: "from-[#333333] to-[#24292e]",
   },

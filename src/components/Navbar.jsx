@@ -98,7 +98,7 @@ const Navbar = () => {
                             className="relative inline-block group"
                         >
                             <span className="text-2xl font-bold bg-gradient-to-r from-[#a855f7] via-[#6366f1] to-[#a855f7] bg-clip-text text-transparent animate-gradient">
-                                JC
+                                FG
                             </span>
                             {/* Top-right star */}
                             <Star 

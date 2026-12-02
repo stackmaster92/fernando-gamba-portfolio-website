@@ -1,7 +1,41 @@
-import React, { useEffect, memo, useMemo, useState, useRef } from "react"
+﻿import React, { useEffect, memo, useMemo, useState, useRef } from "react"
 import { FileText, Code, Award, Globe, ArrowUpRight, Sparkles, UserCheck, ChevronDown, ChevronUp, Briefcase, Building2, Calendar, CheckCircle2, TrendingUp, Zap, MapPin, ChevronLeft, ChevronRight, X, Database, Server, Cloud, Target, Layers, Monitor, Network, Brain, Settings } from "lucide-react"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
+import aakScience from "../images/companies/AAK Science.png"
+import druidLearning from "../images/companies/Druid Learning.png"
+import worldsource from "../images/companies/Worldsource Wealth Management.png"
+import ehsLeaders from "../images/companies/EHS Leaders.png"
+import voilaVoice from "../images/companies/VoilaVoice.png"
+import gravitate from "../images/companies/Gravitate.png"
+import ashleighBurwood from "../images/companies/Ashleigh & Burwood.png"
+import bandOfCoders from "../images/companies/Band of Coders.png"
+import gappGroup from "../images/companies/Gapp Group.png"
+import santex from "../images/companies/Santex.png"
+import xoor from "../images/companies/Xoor.png"
+import accelOne from "../images/companies/AccelOne.png"
+import unitedVirtualities from "../images/companies/United Virtualities.png"
+import headsUp from "../images/companies/HeadsUp Marketing.png"
+import upwork from "../images/companies/Upwork.png"
+import { certificates as certificateList } from "../data/certificates"
+
+const companyImages = {
+  "AAK Science": aakScience,
+  "Druid Learning": druidLearning,
+  "Worldsource Wealth Management": worldsource,
+  "EHS Leaders": ehsLeaders,
+  "VoilaVoice": voilaVoice,
+  "Gravitate": gravitate,
+  "Ashleigh & Burwood": ashleighBurwood,
+  "Band of Coders": bandOfCoders,
+  "Gapp Group": gappGroup,
+  "Santex": santex,
+  "Xoor": xoor,
+  "AccelOne": accelOne,
+  "United Virtualities": unitedVirtualities,
+  "HeadsUp Marketing": headsUp,
+  "Upwork": upwork,
+}
 
 // Memoized Components
 const Header = memo(() => (
@@ -19,7 +53,7 @@ const Header = memo(() => (
       data-aos-duration="800"
     >
       <Sparkles className="w-5 h-5 text-purple-400" />
-      Transforming ideas into digital experiences
+      Senior AI & Software Engineer · Software Architect · Technology Leader
       <Sparkles className="w-5 h-5 text-purple-400" />
     </p>
   </div>
@@ -49,8 +83,8 @@ const ProfileImage = memo(() => (
           
           <img
             src="/photo.jpg"
-            alt="Joshua Charles - Senior Lead AI/ML Engineer"
-            className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:rotate-2"
+            alt="Fernando Gamba - Senior AI and Software Engineer"
+            className="w-full h-full object-cover object-[center_28%] transition-all duration-700 group-hover:scale-110 group-hover:rotate-2"
             loading="lazy"
             onError={(e) => {
               // Fallback if photo.jpg doesn't exist, try Photo.png
@@ -342,6 +376,12 @@ const ExperienceDetailCard = memo(({ experience, position }) => {
                 {experience.company}
               </p>
             </div>
+            {experience.location && (
+              <p className="text-xs text-gray-400 mt-1.5 flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#a855f7]/70" />
+                {experience.location}
+              </p>
+            )}
           </div>
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#a855f7]/20 border border-[#a855f7]/30 flex-shrink-0">
             <Calendar className="w-3.5 h-3.5 text-[#a855f7]" />
@@ -409,36 +449,27 @@ const TimelineItem = memo(({ experience, index, onMouseEnter, onMouseLeave, isLa
     const title = experience.title.toLowerCase();
     const company = experience.company.toLowerCase();
     
-    // Data Engineer / AI Engineer
-    if (title.includes('data engineer') || title.includes('ai engineer') || company.includes('gravitate')) {
-      return <Database className="w-7 h-7 text-[#a855f7]" />;
+    if (title.includes('qa') || title.includes('quality')) {
+      return <CheckCircle2 className="w-7 h-7 text-[#a855f7]" />;
     }
-    // DevOps / SRE / Platform Engineer
-    else if (title.includes('devops') || title.includes('sre') || title.includes('platform engineer') || 
-             company.includes('grant') || company.includes('cibc') || company.includes('loblaws')) {
+    if (title.includes('ai') || title.includes('data engineer')) {
+      return <Brain className="w-7 h-7 text-[#a855f7]" />;
+    }
+    if (title.includes('cloud') || title.includes('infrastructure')) {
       return <Cloud className="w-7 h-7 text-[#a855f7]" />;
     }
-    // Technical Project Manager
-    else if (title.includes('project manager') || title.includes('technical manager') || company.includes('prosa')) {
+    if (title.includes('project') || title.includes('lead')) {
       return <Target className="w-7 h-7 text-[#a855f7]" />;
     }
-    // Full-Stack Engineer
-    else if (title.includes('full-stack') || title.includes('full stack')) {
+    if (title.includes('full-stack') || title.includes('full stack') || title.includes('e-commerce')) {
       return <Layers className="w-7 h-7 text-[#a855f7]" />;
     }
-    // Backend Engineer
-    else if (title.includes('backend') || company.includes('cloudtech') || company.includes('fintech')) {
+    if (title.includes('backend')) {
       return <Server className="w-7 h-7 text-[#a855f7]" />;
     }
-    // Frontend Developer
-    else if (title.includes('frontend') || title.includes('front-end') || company.includes('digital')) {
+    if (title.includes('freelance') || title.includes('web developer')) {
       return <Monitor className="w-7 h-7 text-[#a855f7]" />;
     }
-    // Senior Software Engineer
-    else if (title.includes('senior software') || company.includes('devx')) {
-      return <Code className="w-7 h-7 text-[#a855f7]" />;
-    }
-    // Default
     return <Briefcase className="w-7 h-7 text-[#a855f7]" />;
   };
 
@@ -457,32 +488,30 @@ const TimelineItem = memo(({ experience, index, onMouseEnter, onMouseLeave, isLa
       )}
       
       {/* Company Image - Rectangular image centered on timeline */}
-      <div className="absolute left-1/2 top-2 transform -translate-x-1/2 z-10 w-24 h-16 flex items-center justify-center">
+      <div className="absolute left-1/2 top-2 transform -translate-x-1/2 z-10 w-36 h-20 flex items-center justify-center">
         {/* Outer glow */}
         <div className="absolute inset-0 rounded-lg bg-[#a855f7]/20 blur-md"></div>
         {/* Shadow ring */}
         <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-[#a855f7]/30 to-[#6366f1]/20 shadow-[0_0_20px_rgba(168,85,247,0.3)]"></div>
         {/* Main image container */}
-        <div className="relative w-24 h-16 rounded-lg bg-gradient-to-br from-white via-gray-50 to-[#a855f7]/10 shadow-xl overflow-hidden border-2 border-[#a855f7]/60 backdrop-blur-sm">
+        <div className="relative w-36 h-20 rounded-lg bg-white shadow-xl overflow-hidden border-2 border-[#a855f7]/60">
           {/* Company image */}
           {experience.images && experience.images.length > 0 ? (
             <img 
               src={experience.images[0]} 
               alt={experience.company}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain object-left-top bg-white"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#a855f7]/20 to-[#6366f1]/20">
               {getCompanyIcon()}
             </div>
           )}
-          {/* Overlay gradient */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#a855f7]/10 to-transparent"></div>
             </div>
           </div>
           
       {/* Card - Alternating left/right */}
-      <div className={`w-[calc(50%-5rem+50px)] ${isEven ? 'mr-auto pr-10' : 'ml-auto pl-10'}`}>
+      <div className={`w-[calc(50%-6.5rem)] ${isEven ? 'mr-auto pr-8' : 'ml-auto pl-8'}`}>
         <button
           onMouseEnter={onMouseEnter}
           onMouseLeave={onMouseLeave}
@@ -527,16 +556,15 @@ const AboutPage = () => {
   // Memoized calculations
   const { totalProjects, totalCertificates, YearExperience } = useMemo(() => {
     const storedProjects = JSON.parse(localStorage.getItem("projects") || "[]");
-    const storedCertificates = JSON.parse(localStorage.getItem("certificates") || "[]");
     
-    const startDate = new Date("2010-01-01"); // Approximate start of 15+ years experience
+    const startDate = new Date("2007-01-01"); // Freelance web development from 2007; 19+ years
     const today = new Date();
     const experience = today.getFullYear() - startDate.getFullYear() -
       (today < new Date(today.getFullYear(), startDate.getMonth(), startDate.getDate()) ? 1 : 0);
 
     return {
       totalProjects: storedProjects.length,
-      totalCertificates: storedCertificates.length,
+      totalCertificates: certificateList.length,
       YearExperience: experience
     };
   }, []);
@@ -544,164 +572,222 @@ const AboutPage = () => {
   // Experience data with background images (can be single image or array for carousel)
   const experiences = useMemo(() => [
     {
-      title: "Lead Data Engineer / AI Engineer",
-      company: "Gravitate (Contract)",
-      period: "Aug 2024 – Nov 2025",
-      images: [
-        "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&q=80",
-      ],
-      techStack: ["Python", "Apache Airflow", "OpenAI API", "LLM", "ETL Pipelines", "REST APIs", "Docker", "Kubernetes", "AWS", "PostgreSQL", "MongoDB", "Prometheus", "Grafana"],
+      title: "Software QA Engineer — Engineering Quality & Code Review",
+      company: "AAK Science",
+      period: "March 2026 – Present",
+      location: "California, USA · Remote",
+      techStack: ["Python", "React.js", "TypeScript", "JavaScript", "Code Review", "Software Testing", "Quality Assurance"],
       achievements: [
-        "Designed and built ETL pipelines processing 500M+ records per day using Python and Apache Airflow",
-        "Improved pipeline performance by 35% through tuning, optimization, and automated data validation",
-        "Developed GPT-powered assistants for deal analysis, investor Q&A, and automated insights",
-        "Integrated LLM solutions securely with internal data platforms and APIs",
-        "Built analytical and ML models to improve deal discovery accuracy by 25%",
-        "Worked closely with product and business teams to deliver scalable, data-driven solutions",
-        "Implemented monitoring and alerting to ensure reliable production data and AI pipelines"
+        "Perform frontend and backend quality assurance for a digital investment platform connecting startups with investment funds.",
+        "Review pull requests across Python, React, and TypeScript applications, assessing implementation correctness, integration quality, and maintainability.",
+        "Identify functional defects, software regressions, and inconsistencies between technical implementations and business requirements.",
+        "Collaborate with engineering teams to improve application reliability, software quality, and product delivery."
       ]
     },
     {
-      title: "Senior DevOps / SRE / AI Platform Engineer",
-      company: "Grant Thornton",
-      period: "Aug 2024 – Mar 2025",
-      images: [
-        "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=80",
-      ],
-      techStack: ["Azure", "Terraform", "GitHub Actions", "Azure DevOps", "Docker", "Kubernetes", "Helm", "Prometheus", "Grafana"],
+      title: "Senior AI & Data Engineer / Technical Lead",
+      company: "Druid Learning",
+      period: "December 2025 – November 2026",
+      location: "Remote",
+      techStack: ["Python", "FastAPI", "LiteLLM", "LLMs", "RAG", "Semantic Search", "Gemini", "Claude", "NVIDIA Cosmos", "FLUX", "Wan", "CogVideoX", "PostgreSQL", "Supabase", "React.js", "Docker", "AWS", "Google Cloud Run", "Vercel"],
       achievements: [
-        "Led cloud modernization initiative for AI and data platforms on Azure, migrating legacy infrastructure to cloud-native architecture using Terraform and Infrastructure as Code principles",
-        "Designed and implemented secure, automated CI/CD pipelines using GitHub Actions and Azure DevOps, reducing deployment time by 60% and eliminating manual errors",
-        "Built comprehensive observability stack with Prometheus and Grafana, implementing custom metrics, dashboards, and alerting rules for AI platform health monitoring",
-        "Containerized applications using Docker and orchestrated deployments with Kubernetes and Helm, improving scalability and resource utilization by 40%",
-        "Established SRE practices including SLI/SLO definitions, error budgets, and incident response procedures, reducing platform downtime by 45%",
-        "Collaborated with AI/ML teams to optimize model deployment pipelines, ensuring seamless integration between development and production environments"
+        "Architected and implemented a centralized multi-provider AI gateway using Python, FastAPI, and LiteLLM, providing unified model access, intelligent routing, API key management, usage metering, cost tracking, and rate limiting.",
+        "Designed AI-powered data processing pipelines for educational and scientific research applications, integrating LLMs, Retrieval-Augmented Generation, semantic search, and automated metadata extraction.",
+        "Enhanced scientific metadata extraction and standardization workflows for the Netherlands Cancer Institute (NKI), improving treatment classification, sample-level annotations, and data consistency.",
+        "Enhanced an AI-powered educational content generation platform integrating Gemini, Claude, and document retrieval workflows.",
+        "Developed LLM cost optimization strategies through intelligent model selection, context optimization, caching, and cost-quality trade-off analysis.",
+        "Evaluated and deployed multimodal AI models, including NVIDIA Cosmos, FLUX, Wan, and CogVideoX, assessing inference performance, output quality, GPU requirements, and infrastructure costs.",
+        "Designed and deployed cloud-native applications using Python, FastAPI, React, PostgreSQL, Supabase, Docker, AWS, Google Cloud Run, and Vercel.",
+        "Led technical initiatives from architecture design and technology evaluation through implementation and deployment, collaborating directly with the CTO, enterprise clients, and business stakeholders."
+      ]
+    },
+    {
+      title: "Technical Project Manager & Software Engineering Lead",
+      company: "Worldsource Wealth Management",
+      period: "September 2025 – March 2026",
+      location: "Vancouver, Canada · Remote",
+      techStack: ["Python", "FastAPI", "Node.js", "PostgreSQL", "REST APIs", "AWS", "Docker", "CI/CD", "Software Architecture"],
+      achievements: [
+        "Led technical planning and engineering coordination for the modernization and migration of a financial services platform.",
+        "Contributed to backend architecture and service development using Python, FastAPI, and Node.js, including REST API design, PostgreSQL data modeling, and system integrations.",
+        "Coordinated containerized application deployments and cloud infrastructure workflows using AWS, Docker, and CI/CD pipelines.",
+        "Translated complex financial business requirements into technical specifications, architectural decisions, and implementation strategies.",
+        "Managed technical dependencies and coordinated software delivery in collaboration with developers and business stakeholders."
+      ]
+    },
+    {
+      title: "Technical Project Lead — Cloud Infrastructure & Digital Platforms",
+      company: "EHS Leaders",
+      period: "June 2025 – October 2025",
+      location: "Los Angeles, California, USA · Remote · Part-time",
+      techStack: ["Python", "Node.js", "REST APIs", "AWS", "Docker", "GitHub Actions", "CI/CD", "Infrastructure Automation"],
+      achievements: [
+        "Coordinated software engineering, cloud infrastructure, and technical delivery initiatives across multiple digital business platforms.",
+        "Contributed to backend services, business process automation, and third-party API integrations using Python and Node.js.",
+        "Supported AWS infrastructure management, containerized deployments, and CI/CD automation using Docker and GitHub Actions.",
+        "Translated stakeholder requirements into technical implementation plans while supporting infrastructure automation and application reliability."
+      ]
+    },
+    {
+      title: "AI Engineering Lead & Technical Project Manager",
+      company: "VoilaVoice",
+      period: "March 2025 – May 2025",
+      location: "Argentina · Remote · Part-time",
+      techStack: ["Python", "FastAPI", "LangChain", "LangGraph", "LLMs", "Agentic AI", "Generative AI", "FFmpeg", "AWS", "Docker"],
+      achievements: [
+        "Contributed to the architecture and development of a generative AI platform designed to transform text documents into video content.",
+        "Supported AI backend services using Python and FastAPI, integrating document processing, LLM services, and multimedia generation components.",
+        "Contributed to agentic workflow orchestration using LangChain and LangGraph, connecting language models with automated content generation pipelines.",
+        "Designed integration approaches for FFmpeg-based multimedia processing and automated video generation.",
+        "Coordinated architectural decisions, technology evaluation, and AWS-based deployment activities, balancing scalability, performance, and infrastructure costs."
+      ]
+    },
+    {
+      title: "Data Engineer & AI Application Developer",
+      company: "Gravitate",
+      period: "August 2024 – November 2025",
+      location: "Contract",
+      techStack: ["Python", "SQL", "GPT-3", "ETL Pipelines", "Data Modeling", "Data Transformation", "REST APIs", "React.js", "Web Scraping", "Cloud Storage", "Data Analytics"],
+      achievements: [
+        "Designed and maintained Python-based ETL pipelines integrating web scraping, external APIs, and cloud storage for off-market real estate data.",
+        "Developed scalable data ingestion, transformation, and integration workflows supporting real-time property listing updates.",
+        "Designed data models and SQL/Python transformation pipelines that improved deal discovery accuracy by 25% and accelerated reporting by 40%.",
+        "Developed data infrastructure supporting GPT-3-powered real estate assistants, automated investment analysis, and natural language query processing.",
+        "Implemented backend computation services and interactive React applications providing real-time ROI and cash flow insights.",
+        "Developed analytics dashboards and agent performance scoring models to support data-driven investment decisions."
+      ]
+    },
+    {
+      title: "Senior Full-Stack & E-commerce Engineer",
+      company: "Ashleigh & Burwood",
+      period: "November 2023 – March 2025",
+      location: "United Kingdom · Remote · Part-time",
+      techStack: ["PHP", "JavaScript", "TypeScript", "React.js", "WordPress", "WooCommerce", "Shopify"],
+      achievements: [
+        "Developed and maintained custom frontend and backend functionality supporting international e-commerce operations.",
+        "Supported the modernization and migration of an existing WooCommerce platform to Shopify, including website content and digital assets.",
+        "Diagnosed and resolved critical application defects, improving platform stability and reliability.",
+        "Delivered technical solutions aligned with evolving business requirements and e-commerce operations."
       ]
     },
     {
       title: "Technical Project Manager",
-      company: "Prosa.ai",
-      period: "Sep 2023 – Dec 2024",
-      images: [
-        "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=80",
-      ],
-      techStack: ["FastAPI", "Python", "React", "TypeScript", "Docker", "Kubernetes", "Helm", "AWS", "OpenAI", "LLM", "PostgreSQL", "MongoDB", "Redis", "Terraform"],
+      company: "Band of Coders",
+      period: "January 2023 – October 2023",
+      location: "Argentina · Remote · Contract",
+      techStack: ["Python", "FastAPI", "Node.js", "JavaScript", "PostgreSQL", "REST APIs", "AWS", "Docker", "CI/CD", "Software Architecture"],
       achievements: [
-        "Owned end-to-end delivery of AI-driven NLP, chatbot, and document intelligence platforms, from requirements discovery through production deployment",
-        "Led architecture and hands-on development of full-stack solutions, building backend services with FastAPI and Python and frontend applications using React",
-        "Translated complex business requirements into technical roadmaps, system designs, and sprint plans, ensuring alignment across engineering, product, and stakeholders",
-        "Managed and mentored cross-functional teams to deliver AI-powered automation systems, achieving 35% operational efficiency improvements",
-        "Ensured scalable, secure, and reliable deployments using Docker, Kubernetes, and cloud-native best practices, with a focus on performance, security, and maintainability"
+        "Led technical planning, software architecture, and engineering initiatives focused on scalable backend systems and cloud-based applications.",
+        "Oversaw backend service development using Python, FastAPI, and Node.js, emphasizing performance, maintainability, and application reliability.",
+        "Defined technical roadmaps, evaluated technologies, and established software engineering best practices.",
+        "Guided engineering activities involving REST APIs, database architecture, system integrations, and application modernization.",
+        "Coordinated technical delivery, code quality, infrastructure optimization, and deployment processes in collaboration with business stakeholders."
       ]
     },
     {
-      title: "Senior DevOps / SRE / AI Platform Engineer",
-      company: "CIBC",
-      period: "Jul 2022 – May 2024",
-      images: [
-        "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=400&q=80",
-      ],
-      techStack: ["AWS", "Azure", "GCP", "Jenkins", "GitLab CI", "Docker", "Kubernetes", "Terraform", "Ansible", "MLOps", "Prometheus", "Grafana", "ELK Stack"],
+      title: "Backend & Cloud Software Engineer",
+      company: "Gapp Group",
+      period: "February 2022 – December 2022",
+      location: "Argentina · Remote · Part-time",
+      techStack: ["Python", "AWS", "SQL", "REST APIs", "CRM Integration", "Data Processing", "Backend Architecture"],
       achievements: [
-        "Architected and implemented multi-cloud CI/CD pipelines across AWS, Azure, and GCP using Jenkins and GitLab CI, supporting enterprise AI and analytics workloads with 99.9% uptime",
-        "Built comprehensive observability infrastructure using Prometheus, Grafana, and ELK Stack, enabling real-time monitoring, logging, and alerting for ML platform health and performance",
-        "Designed and deployed secure ML platform infrastructure using Terraform and Ansible, implementing automated provisioning, configuration management, and compliance controls",
-        "Established MLOps practices including model versioning, automated testing, and canary deployments, reducing model deployment time from days to hours",
-        "Implemented container orchestration with Docker and Kubernetes across multi-cloud environments, optimizing resource allocation and improving cost efficiency by 35%",
-        "Developed security frameworks and compliance controls for ML platforms, ensuring data privacy, access management, and audit trail requirements",
-        "Led incident response and post-mortem processes, establishing SRE best practices that reduced mean time to recovery (MTTR) by 50%"
+        "Designed and developed Python-based backend services supporting CRM integrations, customer management workflows, and business process automation.",
+        "Implemented REST APIs and automated data processing workflows connecting internal applications with third-party platforms.",
+        "Supported AWS-based application infrastructure, cloud deployments, and backend architecture improvements.",
+        "Delivered maintainable technical solutions aligned with organizational requirements and operational processes."
       ]
     },
     {
-      title: "Senior DevOps / SRE / AI Platform Engineer",
-      company: "Loblaws Canada",
-      period: "Jun 2021 – Jul 2022",
-      images: [
-        "https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&q=80",
-      ],
-      techStack: ["Kubernetes", "OpenShift", "Docker", "Helm", "Jenkins", "GitLab CI", "Prometheus", "Grafana", "MLOps", "Python", "Terraform", "Ansible"],
+      title: "Backend Team Lead",
+      company: "Santex",
+      period: "October 2021 – January 2023",
+      location: "Argentina · Remote · Full-time",
+      techStack: ["Node.js", "JavaScript", "PHP", "REST APIs", "React.js", "WordPress", "Google Cloud", "Google Analytics"],
       achievements: [
-        "Managed and optimized Kubernetes and OpenShift container platforms supporting AI-enabled applications, ensuring 99.95% uptime and high availability across production environments",
-        "Designed and implemented CI/CD pipelines using Jenkins and GitLab, automating build, test, and deployment processes for AI/ML workloads, reducing release cycles by 40%",
-        "Built monitoring and alerting infrastructure with Prometheus and Grafana, creating custom dashboards and alerting rules for AI platform metrics, resource utilization, and performance KPIs",
-        "Developed Helm charts and containerization strategies using Docker, standardizing deployment processes and enabling rapid scaling of AI applications",
-        "Automated infrastructure provisioning and configuration management using Terraform and Ansible, implementing Infrastructure as Code practices for consistent, repeatable deployments",
-        "Collaborated with AI/ML engineering teams to optimize resource allocation, implement auto-scaling policies, and improve platform performance for model training and inference workloads",
-        "Established SRE practices including capacity planning, disaster recovery procedures, and incident management workflows, ensuring platform reliability and business continuity"
+        "Led backend engineering for a corporate web platform featuring an AI-powered chatbot.",
+        "Designed and implemented REST APIs supporting chatbot functionality, structured content delivery, and frontend integration.",
+        "Coordinated backend architecture, technical planning, implementation activities, and third-party system integrations.",
+        "Developed analytics functionality using Google Analytics and supported cloud-based application components.",
+        "Collaborated with cross-functional engineering teams to resolve technical challenges and support reliable software delivery."
       ]
     },
     {
-      title: "Senior Software Engineer",
-      company: "DevX Innovations",
-      period: "Apr 2020 – Aug 2022",
-      images: [
-        "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&q=80",
-      ],
-      techStack: ["Python", "Django", "React", "JavaScript", "PostgreSQL", "Redis", "Docker", "AWS", "Nginx", "Gunicorn", "REST APIs"],
+      title: "Backend Software Engineer",
+      company: "Xoor",
+      period: "March 2021 – October 2021",
+      location: "Argentina · Remote",
+      techStack: ["Node.js", "JavaScript"],
       achievements: [
-        "Architected and developed scalable backend systems using Python and Django, designing RESTful APIs that handled millions of requests daily with sub-200ms response times",
-        "Built responsive, interactive frontend applications using React and JavaScript, implementing modern UI/UX patterns and optimizing client-side performance",
-        "Designed and optimized database schemas using PostgreSQL and MySQL, implementing efficient indexing strategies, query optimization, and connection pooling that improved database performance by 40%",
-        "Implemented caching strategies using Redis, reducing database load by 50% and improving application response times for frequently accessed data",
-        "Containerized applications using Docker and deployed to AWS infrastructure, implementing auto-scaling, load balancing with Nginx, and WSGI server configuration with Gunicorn",
-        "Established CI/CD pipelines automating testing, code quality checks, and deployment processes, reducing release cycles and improving code reliability",
-        "Improved overall backend performance by 30% through code optimization, database tuning, and caching strategies, while reducing production defects by 35% through comprehensive testing and code reviews"
+        "Developed and maintained backend services for a university management system using Node.js and JavaScript.",
+        "Implemented backend business logic and application functionality based on organizational requirements.",
+        "Diagnosed and resolved technical issues, supporting application reliability and maintainability."
       ]
     },
     {
-      title: "Backend & Full-Stack Engineer",
-      company: "FinTech Solutions Ltd.",
-      period: "Apr 2019 – Jan 2020",
-      images: [
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=80",
-      ],
-      techStack: ["Node.js", "Python", "React", "Apache Kafka", "Redis", "PostgreSQL", "Docker", "AWS", "REST APIs", "WebSocket"],
+      title: "Full-Stack & Cloud Software Engineer",
+      company: "AccelOne",
+      period: "January 2019 – February 2021",
+      location: "Seattle, Washington, USA",
+      techStack: ["AWS", "Firebase", "MySQL", "JavaScript", "PHP", "WordPress"],
       achievements: [
-        "Designed and developed real-time analytics dashboards using React, processing and visualizing streaming data to provide actionable business insights, reducing decision-making time by 30%",
-        "Built scalable data pipelines using Python and Apache Kafka, ingesting and processing millions of events per day with low latency and high throughput",
-        "Implemented WebSocket-based real-time communication systems using Node.js, enabling instant data updates and interactive features that increased user engagement by 25%",
-        "Developed RESTful APIs and microservices architecture, ensuring seamless integration between frontend applications and backend data processing systems",
-        "Optimized database performance using PostgreSQL with advanced query optimization, indexing strategies, and connection pooling for high-concurrency workloads",
-        "Implemented caching layers using Redis for session management and frequently accessed data, improving application response times and reducing database load",
-        "Containerized applications with Docker and deployed to AWS cloud infrastructure, implementing CI/CD pipelines for automated testing and deployment"
+        "Contributed to the development of Parachute App, a healthcare application supporting postoperative medication management.",
+        "Developed backend functionality, mobile-oriented interfaces, and administrative features for patient medication tracking and physician adjustments.",
+        "Developed and maintained database-driven application logic within an AWS-hosted environment, supporting application reliability and ongoing maintenance."
       ]
     },
     {
-      title: "Backend Engineer",
-      company: "CloudTech Systems",
-      period: "Mar 2017 – Jan 2019",
-      images: [
-        "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&q=80",
-      ],
-      techStack: ["PHP", "Laravel", "MySQL", "Redis", "REST APIs", "Docker", "Nginx", "AWS"],
+      title: "Full-Stack Software Developer",
+      company: "United Virtualities",
+      period: "July 2018 – January 2019",
+      location: "Palermo, Argentina · Part-time",
+      techStack: ["JavaScript", "PHP", "MySQL", "WordPress", "jQuery", "Advanced Custom Fields (ACF)"],
       achievements: [
-        "Developed and maintained scalable backend services using PHP and Laravel to support high-traffic applications",
-        "Designed and implemented RESTful APIs for internal and external integrations",
-        "Worked extensively with MySQL, including schema design and query optimization",
-        "Optimized database queries, indexing strategies, and transaction handling for high-volume workloads, improving query performance by 50%",
-        "Improved overall system reliability and stability by 30% through code refactoring, error handling, and performance tuning",
-        "Collaborated with frontend and infrastructure teams to ensure smooth deployments and system scalability"
+        "Developed custom web application functionality for international clients, including the Recording Industry Association of America (RIAA) and GCSG.",
+        "Implemented database-driven functionality, structured content management, and custom frontend and backend application features."
       ]
     },
     {
-      title: "Frontend Developer",
-      company: "Digital Innovations",
-      period: "Aug 2015 – Jan 2017",
-      images: [
-        "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&q=80",
-      ],
-      techStack: ["JavaScript", "React", "HTML5", "CSS3", "Webpack", "Babel"],
+      title: "Technical Project Lead & Infrastructure Engineer",
+      company: "HeadsUp Marketing",
+      period: "January 2014 – January 2019",
+      location: "Atlanta, Georgia, USA · Part-time",
+      techStack: ["JavaScript", "PHP", "MySQL", "WordPress", "Server Administration", "Application Security"],
       achievements: [
-        "Developed responsive, high-performance web interfaces using JavaScript and React, implementing component-based architecture and modern UI/UX design patterns",
-        "Optimized frontend build processes using Webpack and Babel, implementing code splitting, lazy loading, and tree shaking to reduce bundle sizes and improve load times",
-        "Improved page load times by up to 40% through frontend optimization techniques including image optimization, CSS minification, JavaScript bundling, and CDN integration",
-        "Implemented responsive design principles using HTML5 and CSS3, ensuring seamless user experiences across desktop, tablet, and mobile devices",
-        "Collaborated with backend teams to integrate RESTful APIs, implementing error handling, loading states, and data validation for robust user interactions",
-        "Established frontend development workflows using Git version control and NPM package management, ensuring code quality and maintainability",
-        "Conducted performance audits and implemented optimization strategies including lazy loading, memoization, and virtual scrolling for large datasets"
+        "Managed technical projects throughout the software development lifecycle, from requirements analysis and implementation planning to development, deployment, and maintenance.",
+        "Developed custom web applications, plugins, and business-specific solutions across education, retail, marketing, and other industries.",
+        "Managed server infrastructure, application maintenance, software quality assurance, and website security incident recovery.",
+        "Collaborated directly with international clients to define technical requirements, establish project scope, and manage delivery expectations."
       ]
-    }
-  ], []);
+    },
+    {
+      title: "Freelance Software Engineer & Project Manager",
+      company: "Upwork",
+      period: "January 2013 – January 2018",
+      location: "International Clients · Freelance",
+      techStack: ["JavaScript", "PHP", "MySQL", "WordPress", "WooCommerce", "jQuery"],
+      achievements: [
+        "Successfully completed more than 100 software development projects and accumulated over 3,000 billable hours with international clients.",
+        "Developed custom web applications, backend services, e-commerce platforms, and business-specific software solutions.",
+        "Managed end-to-end project delivery, including requirements analysis, development, testing, deployment, and client communication.",
+        "Resolved critical application defects and security incidents for clients across the United States, United Kingdom, Spain, and Israel."
+      ]
+    },
+    {
+      title: "Freelance Web Developer",
+      company: "Independent Projects",
+      period: "2007 – 2012",
+      location: "Santa Fe, Argentina · Freelance",
+      techStack: ["PHP", "JavaScript", "HTML", "CSS", "MySQL"],
+      achievements: [
+        "Designed, developed, and maintained websites and database-driven web applications using PHP, JavaScript, HTML, CSS, and MySQL.",
+        "Managed client requirements, frontend and backend implementation, database integration, deployment, and ongoing technical support.",
+        "Combined professional software development with academic studies in Informatics Engineering."
+      ]
+    },
+  ].map((role) => ({
+    ...role,
+    ...(companyImages[role.company] ? { images: [companyImages[role.company]] } : {}),
+  })), []);
 
   // Modal state for experience details
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -777,7 +863,7 @@ const AboutPage = () => {
       color: "from-[#6366f1] to-[#a855f7]",
       value: totalProjects,
       label: "Total Projects",
-      description: "AI/ML & backend systems delivered",
+      description: "Software projects delivered across clients",
       animation: "fade-right",
     },
     {
@@ -785,7 +871,7 @@ const AboutPage = () => {
       color: "from-[#a855f7] to-[#6366f1]",
       value: totalCertificates,
       label: "Certificates",
-      description: "Industry certifications earned",
+      description: "HackerRank role certifications",
       animation: "fade-up",
     },
     {
@@ -811,7 +897,7 @@ const AboutPage = () => {
             <div data-aos="fade-right" data-aos-duration="1000">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-4">
                 <div className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></div>
-                <span className="text-xs font-semibold text-indigo-300 uppercase tracking-wider">Available for Opportunities</span>
+                <span className="text-xs font-semibold text-indigo-300 uppercase tracking-wider">Europa 7436, Santa Fe, Santa Fe, Argentina · +54 342 443-7342</span>
               </div>
               
             </div>
@@ -822,7 +908,7 @@ const AboutPage = () => {
                 data-aos="fade-right"
                 data-aos-duration="1500"
               >
-                I am a Senior Lead AI/ML and Backend Engineering professional building and scaling enterprise-grade AI, data, and cloud platforms across fintech, consulting, and high-growth environments.
+                Informatics Engineer and Senior Software Engineer with 19+ years of experience across backend engineering, applied artificial intelligence, data engineering, software architecture, cloud infrastructure, and technical leadership.
               </p>
               
               <p 
@@ -830,8 +916,26 @@ const AboutPage = () => {
                 data-aos="fade-right"
                 data-aos-duration="1600"
               >
-                My expertise spans delivering <span className="text-purple-400">LLM-powered systems</span>, ML pipelines, and mission-critical backend services from design to production. I have a strong background in cloud architecture, MLOps, and platform reliability, with a proven ability to align technical execution with business goals and lead cross-functional teams.
+                Specialized in designing and implementing <span className="text-purple-400">LLM-powered applications</span>, Retrieval-Augmented Generation (RAG) pipelines, agentic AI workflows, multi-provider AI gateways, scalable backend services, and automated data processing systems. I combine hands-on engineering with architectural ownership, technology strategy, and technical project leadership for international enterprises, startups, and cross-functional teams.
               </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2 justify-center lg:justify-start" data-aos="fade-up" data-aos-duration="1400">
+              {[
+                "AI Engineering",
+                "LLM Applications",
+                "Backend & APIs",
+                "Data Engineering",
+                "Cloud & DevOps",
+                "Engineering Leadership",
+                "Software Architecture",
+                "Cost Optimization",
+                "Quality & Security",
+              ].map((item) => (
+                <span key={item} className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">
+                  {item}
+                </span>
+              ))}
             </div>
 
                {/* Quote Section */}
@@ -852,12 +956,12 @@ const AboutPage = () => {
         </div>
         
         <blockquote className="text-gray-300 text-center lg:text-left italic font-medium text-sm relative z-10 pl-6">
-          "Leveraging AI as a professional tool, not a replacement."
+          "Available for international remote opportunities with flexible time zone coverage."
         </blockquote>
       </div>
 
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4 lg:gap-4 lg:px-0 w-full">
-              <a href="/Joshua Charles.pdf" download="Joshua Charles.pdf" className="w-full lg:w-auto">
+              <a href="/Fernando-Gamba.pdf" download="Fernando-Gamba.pdf" className="w-full lg:w-auto">
               <button 
                 data-aos="fade-up"
                 data-aos-duration="800"
@@ -905,8 +1009,23 @@ const AboutPage = () => {
               Professional Experience
             </h3>
             <p className="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto">
-              A journey through innovation, leadership, and technical excellence
+              Backend, applied AI, data engineering, architecture, and technical leadership since 2007
             </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-6xl mx-auto">
+            {[
+              "Architected a multi-provider AI gateway with Python, FastAPI, and LiteLLM for routing, key management, metering, cost tracking, and rate limiting.",
+              "Improved scientific metadata workflows for the Netherlands Cancer Institute, including treatment classification and sample-level annotations.",
+              "Built LLM applications, RAG pipelines, and agentic workflows, and evaluated multimodal models and GPU infrastructure.",
+              "Improved real estate deal discovery accuracy by 25% and accelerated reporting by 40%.",
+              "Completed 100+ freelance projects and more than 3,000 billable hours with international clients.",
+            ].map((item) => (
+              <div key={item} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
+                <CheckCircle2 className="w-4 h-4 text-[#a855f7] mt-0.5 flex-shrink-0" />
+                <p className="text-sm text-gray-300 leading-relaxed">{item}</p>
+              </div>
+            ))}
           </div>
 
           {/* Timeline Layout - Full width, centered */}
@@ -1017,7 +1136,7 @@ const AboutPage = () => {
               <h3 
                 className="text-[32px] sm:text-[44px] font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7] tracking-tight"
             >
-              Education & Certifications
+              Education & Languages
             </h3>
             </div>
             
@@ -1034,13 +1153,17 @@ const AboutPage = () => {
                 </h4>
                 <div className="space-y-4">
                   <div>
-                    <p className="text-white font-medium">MBA</p>
-                    <p className="text-gray-400 text-sm">SCDL University</p>
+                    <p className="text-white font-medium">Degree in Informatics Engineering</p>
+                    <p className="text-gray-400 text-sm">Universidad Nacional del Litoral</p>
+                    <p className="text-gray-500 text-sm">Santa Fe, Argentina · 2006 – 2011</p>
                   </div>
-                  <div>
-                    <p className="text-white font-medium">Bachelor of Commerce</p>
-                    <p className="text-gray-400 text-sm">University of Delhi</p>
-                  </div>
+                  {certificateList.map((certificate) => (
+                    <div key={certificate.id}>
+                      <p className="text-white font-medium">{certificate.title}</p>
+                      <p className="text-gray-400 text-sm">{certificate.issuer}</p>
+                      <p className="text-gray-500 text-sm">Earned {certificate.date}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -1051,15 +1174,18 @@ const AboutPage = () => {
                 data-aos-duration="1200"
               >
                 <h4 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-                  <Award className="w-6 h-6 text-purple-400" />
-                  Certifications
+                  <Globe className="w-6 h-6 text-purple-400" />
+                  Languages
                 </h4>
-                <div className="space-y-2 text-sm">
-                  <p className="text-gray-300">PMP®</p>
-                  <p className="text-gray-300">ITIL® Foundation</p>
-                  <p className="text-gray-300">AWS Certified Solutions Architect – Associate</p>
-                  <p className="text-gray-300">Microsoft Azure Administrator & Solutions Architect Expert</p>
-                  <p className="text-gray-300">CompTIA Security+, Cloud+, PenTest+</p>
+                <div className="space-y-3 text-sm">
+                  <div>
+                    <p className="text-white font-medium">Spanish</p>
+                    <p className="text-gray-400">Native</p>
+                  </div>
+                  <div>
+                    <p className="text-white font-medium">English</p>
+                    <p className="text-gray-400">Advanced Professional Proficiency — C1 (Self-assessed)</p>
+                  </div>
                 </div>
               </div>
             </div>

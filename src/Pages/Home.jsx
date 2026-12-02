@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, memo } from "react"
-import { Github, Linkedin, Mail, ExternalLink, Instagram, Sparkles } from "lucide-react"
+import { Mail, ExternalLink, Sparkles, Github, Linkedin } from "lucide-react"
 import { DotLottieReact } from '@lottiefiles/dotlottie-react'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
@@ -77,12 +77,12 @@ const SocialLink = memo(({ icon: Icon, link }) => (
 const TYPING_SPEED = 100;
 const ERASING_SPEED = 50;
 const PAUSE_DURATION = 2000;
-const WORDS = ["AI/ML Engineer", "Backend Systems Architect", "Cloud Platform Engineer"];
-const TECH_STACK = ["Python", "Node.js", "AWS", "Azure", "GCP", "Kubernetes"];
+const WORDS = ["AI Engineer", "Software Architect", "Technical Lead", "Backend Engineer"];
+const TECH_STACK = ["Python", "FastAPI", "LLMs", "RAG", "AWS", "React"];
 const SOCIAL_LINKS = [
-  { icon: Github, link: "https://github.com/Joshua80" },
-  { icon: Linkedin, link: "https://www.linkedin.com/in/joshua-charles-63010229/" },
-  { icon: Mail, link: "#Contact" }
+  { icon: Github, link: "https://github.com/fgamba" },
+  { icon: Linkedin, link: "https://www.linkedin.com/in/fernando-gamba-566151b" },
+  { icon: Mail, link: "mailto:fernando.g2i.ai@gmail.com" }
 ];
 
 const Home = () => {
@@ -213,22 +213,22 @@ const Home = () => {
                     <span className="relative inline-block">
                       <span className="absolute -inset-2 bg-gradient-to-r from-[#6366f1] to-[#a855f7] blur-2xl opacity-20"></span>
                       <span className="relative bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
-                        Joshua{" "}
+                        Fernando{" "}
                       </span>
                       <span className="relative inline-block">
                         <span className="absolute -inset-2 bg-gradient-to-r from-[#6366f1] to-[#a855f7] blur-2xl opacity-20"></span>
                         <span className="relative bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent">
-                          Charles
+                          Gamba
                         </span>
                       </span>
                     </span>
                   </h1>
                   <div className="mt-4 space-y-2">
                     <p className="text-lg md:text-xl text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7] font-semibold">
-                      Senior Lead AI/ML Engineer
+                      Senior AI & Software Engineer
                     </p>
                     <p className="text-sm md:text-base text-gray-500">
-                      AI Platforms • Backend Systems • Cloud Architecture
+                      Software Architect • Technology Leader • Santa Fe, Argentina
                     </p>
                   </div>
                 </div>

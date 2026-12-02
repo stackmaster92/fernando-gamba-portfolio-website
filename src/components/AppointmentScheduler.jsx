@@ -90,7 +90,7 @@ const AppointmentScheduler = () => {
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_page3ar";
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_hordn1h";
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "99o0MgHfdJvDvUD_A";
-    const organizerEmail = "joshua80.charles@gmail.com";
+    const organizerEmail = "fernando.g2i.ai@gmail.com";
 
     const formattedDate = date.toLocaleDateString("en-US", {
       weekday: "long",
@@ -99,11 +99,11 @@ const AppointmentScheduler = () => {
       year: "numeric",
     });
 
-    // 1) Email to organizer (Joshua)
+    // 1) Email to organizer
     try {
       const organizerParams = {
         // appears as sender
-        name: "Joshua Charles",
+        name: "Fernando Gamba",
         email: organizerEmail,
         // recipient – EmailJS template MUST use {{to_email}} in the “To Email” field
         to_email: organizerEmail,
@@ -145,10 +145,10 @@ const AppointmentScheduler = () => {
           `- Timezone: ${timezoneLabel}\n` +
           `- Location: ${MEETING_LOCATION}\n\n` +
           `Organizer:\n` +
-          `- Name: Joshua Charles\n` +
+          `- Name: Fernando Gamba\n` +
           `- Email: ${organizerEmail}\n\n` +
           `If you have any questions, feel free to reply to this email.\n\n` +
-          `Best regards,\nJoshua Charles`,
+          `Best regards,\nFernando Gamba`,
       };
 
       await emailjs.send(serviceId, templateId, clientParams, publicKey);
@@ -274,9 +274,9 @@ const AppointmentScheduler = () => {
 
     // Build Google Calendar URL
     const clientName = details.fullName || "Client";
-    const eventTitle = encodeURIComponent(`Appointment: ${clientName} with Joshua Charles`);
-    const organizerEmail = "joshua80.charles@gmail.com";
-    const organizerName = "Joshua Charles";
+    const eventTitle = encodeURIComponent(`Appointment: ${clientName} with Fernando Gamba`);
+    const organizerEmail = "fernando.g2i.ai@gmail.com";
+    const organizerName = "Fernando Gamba";
     
     const eventDetails = encodeURIComponent(
       `30-minute strategy & architecture review session.\n\n` +
